@@ -1,0 +1,128 @@
+# herdr configuration
+#
+# Port of ../tmux/tmux.conf. Same prefix, same movement keys, same red/black
+# look. Everything tmux needed a plugin for (resurrect, continuum, sessionx,
+# yank) is built into herdr; the remaining gaps are listed in README.md.
+#
+# This file is symlinked from the dotfiles repo (symlinks.nix), so it is a
+# read-only Nix store path at runtime. herdr cannot write to it, which is why
+# `onboarding = false` is set here instead of letting the first-run wizard
+# write it. Changing the theme from the in-app Settings panel will not stick
+# either; edit this file instead.
+#
+#   herdr config check            validate
+#   herdr server reload-config    apply without restarting panes
+#   <prefix> ?                    in-app list of active bindings
+
+onboarding = false
+
+# ---------------------------------------------------------------------------
+# Theme (tmux: status-style bg=#000000, red accents everywhere)
+# ---------------------------------------------------------------------------
+[theme]
+# "terminal" follows the host terminal's ANSI palette (ghostty/kitty are
+# already black-on-white), and the overrides below add the red.
+name = "terminal"
+
+[theme.custom]
+# tmux: pane-active-border fg=#ff0000, window-status-current bg=#ff0000
+accent = "#ff0000"
+red = "#ff0000"
+# tmux: status-style bg=#000000
+panel_bg = "#000000"
+sidebar_bg = "#000000"
+# tmux: status-right date segment bg=#111111
+active_row_bg = "#111111"
+# tmux: window-status-current-format bg=#ff0000 fg=#ffffff
+selection_bg = "#ff0000"
+
+# ---------------------------------------------------------------------------
+# Terminal behaviour
+# ---------------------------------------------------------------------------
+[terminal]
+# tmux: split-window -c "#{pane_current_path}"
+new_cwd = "follow"
+# tmux: allow-passthrough on (kitty graphics for image.nvim / molten)
+kitty_graphics = true
+
+[update]
+# Nix manages the binary; stop herdr from checking herdr.dev for new versions.
+version_check = false
+
+# ---------------------------------------------------------------------------
+# Keys
+# ---------------------------------------------------------------------------
+[keys]
+# tmux: set -g prefix C-Space
+prefix = "ctrl+space"
+
+# Pane focus. tmux: bind h/j/k/l select-pane, plus prefix-free M-arrows.
+# vim-tmux-navigator's ctrl+hjkl is not ported: see README.md.
+focus_pane_left  = ["prefix+h", "alt+left"]
+focus_pane_down  = ["prefix+j", "alt+down"]
+focus_pane_up    = ["prefix+k", "alt+up"]
+focus_pane_right = ["prefix+l", "alt+right"]
+
+# Window -> tab navigation. tmux: S-Left/S-Right and M-H/M-L.
+previous_tab = ["prefix+p", "shift+left",  "alt+shift+h"]
+next_tab     = ["prefix+n", "shift+right", "alt+shift+l"]
+
+# Splits. herdr defaults (prefix+v / prefix+minus) stay; tmux's " and % are
+# added on top. split_horizontal is the stacked split (tmux -v).
+split_horizontal = ["prefix+minus", "prefix+double_quote"]
+split_vertical   = ["prefix+v",     "prefix+percent"]
+
+# Session switcher. tmux: @sessionx-bind 'o'. herdr's goto picker is the
+# equivalent (fuzzy search with /). prefix+o is open_notification_target by
+# default, so that moves to shift+o.
+goto = ["prefix+g", "prefix+o"]
+open_notification_target = "prefix+shift+o"
+
+# Copy mode is prefix+[ by default with vi keys built in (hjkl, v, y, /, n).
+# tmux: mode-keys vi, copy-mode-vi v begin-selection. Nothing to set.
+
+# ---------------------------------------------------------------------------
+# UI
+# ---------------------------------------------------------------------------
+[ui]
+# tmux: set -g mouse on; tmux-yank @yank_selection_mouse 'clipboard'
+mouse_capture = true
+copy_on_select = true
+
+# tmux-style splitters: internal dividers only, no outer frame, no gaps.
+pane_outer_borders = false
+pane_gaps = false
+
+# tmux new-window does not prompt for a name.
+prompt_new_tab_name = false
+
+# tmux: status bar at the bottom. status-right was "%H:%M | %Y-%m-%d | #H".
+tab_bar_position = "bottom"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "datetime", format = "%H:%M" },
+  { type = "datetime", format = "%Y-%m-%d" },
+  { type = "hostname" },
+]
+tab_bar_right_separator = " "
+
+# tmux: status-left showed #S (session). herdr's workspace is the equivalent.
+window_title = "{hostname}: {workspace}"
+
+[ui.toast]
+# In-app toasts when a background agent finishes or needs input.
+delivery = "herdr"
+
+# ---------------------------------------------------------------------------
+# Persistence (tmux-resurrect + tmux-continuum)
+# ---------------------------------------------------------------------------
+[session]
+# Layout, cwd and focus are saved automatically; there is no save interval to
+# set. Supported agents (claude, codex, ...) resume their conversations.
+resume_agents_on_restore = true
+
+[experimental]
+# tmux: @resurrect-capture-pane-contents 'on'. Saves recent pane screen
+# contents to session-history.json so they come back after a server restart.
+# Treat ~/.config/herdr like shell history: it can contain secrets.
+pane_history = true

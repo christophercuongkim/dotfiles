@@ -26,6 +26,9 @@
       # Tmux (whole directory including plugins)
       ".config/tmux".source = "${dotfilesPath}/.config/tmux";
 
+      # herdr (file only: herdr writes session state and logs beside it)
+      ".config/herdr/config.toml".source = "${dotfilesPath}/.config/herdr/config.toml";
+
       # SSH
       ".ssh/config".source = "${dotfilesPath}/.ssh/config";
       ".ssh/rc".source = "${dotfilesPath}/.ssh/rc";

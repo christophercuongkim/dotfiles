@@ -54,6 +54,7 @@ modules/
 | kitty | Terminal emulator |
 | zsh | Shell |
 | tmux | Terminal multiplexer |
+| herdr | Terminal multiplexer (tmux config ported, see `.config/herdr/README.md`) |
 | oh-my-posh | Prompt theme engine |
 | fzf | Fuzzy finder |
 | ripgrep | Fast grep |
@@ -232,6 +233,7 @@ Dotfiles are symlinked from this repo to `~/.config/`:
 - `hypr/` - Hyprland configuration
 - `waybar/` - Waybar configuration
 - `tmux/` - Tmux configuration
+- `herdr/config.toml` - herdr configuration (file only; herdr keeps state beside it)
 - `ghostty/` - Ghostty configuration
 - `rofi/` - Rofi configuration
 - `oh-my-posh/` - Shell prompt themes

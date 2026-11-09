@@ -71,6 +71,7 @@ in
         nixos.zsh
         nixos.cli-tools
         nixos.tmux
+        nixos.herdr
         nixos.direnv
 
         # Development
