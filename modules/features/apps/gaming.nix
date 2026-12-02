@@ -7,6 +7,7 @@
       steam
       discord
       faugus-launcher
+      wowup-cf
       mangohud
     ];
     programs.gamemode.enable = true;
