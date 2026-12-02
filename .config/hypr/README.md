@@ -71,7 +71,7 @@ hyprctl eval 'hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0
 | `actions.lua` | Key actions needing real logic: swap monitors, reset layout, toggle trackpad |
 | `scripts/position-monitor.sh` | Moves focused monitor adjacent to nearest (or chosen) monitor |
 | `scripts/lid-switch.sh` | Lid open/close handling |
-| `scripts/toggle-idle.sh`, `scripts/toggle-lid.sh` | Idle-lock and lid-suspend inhibitors |
+| `scripts/toggle-idle.sh`, `scripts/toggle-lid.sh` | Idle-lock and lid-hibernate inhibitors |
 
 **Shared values** (`vars.lua`, replaces the old `$mod`-style variables):
 
