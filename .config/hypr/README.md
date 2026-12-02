@@ -103,6 +103,12 @@ placed to the left of the laptop screen at its preferred (native) mode.
 external monitor is present*; disabling the sole output leaves it black on the
 next lid open, so `lid-switch.sh` guards on that.
 
+Sleep on lid close belongs to logind (`modules/features/power/logind.nix`), not
+to Hyprland. With no external monitor the lid hibernates at once, on battery
+and on AC. With an external monitor connected the lid is ignored, so clamshell
+mode works. If the lid stays closed for 2 minutes with no external monitor and
+the machine is still awake, `lid-closed-watchdog.service` hibernates it.
+
 ```lua
 hl.bind("switch:on:Lid Switch",  hl.dsp.exec_cmd(v.scripts .. "/lid-switch.sh close"), { locked = true, description = "Lid close" })
 hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(v.scripts .. "/lid-switch.sh open"),  { locked = true, description = "Lid open" })
@@ -230,14 +236,16 @@ and trims each token, so `"SUPER SHIFT + 1"` is read as a single keysym named
 |---|---|
 | `Super + Shift + T` | Toggle trackpad |
 | `Super + Shift + I` | Toggle idle lock/sleep |
-| `Super + Shift + A` | Toggle keep-awake (blocks lid-close *and* idle suspend) |
+| `Super + Shift + A` | Toggle keep-awake (blocks lid-close hibernate *and* idle suspend) |
 
 `Super + Shift + I` stops and starts the `hypridle` **unit**, not the process —
 it has `Restart=always`, so `pkill hypridle` came straight back after ten
 seconds. `Super + Shift + A` holds a `handle-lid-switch:sleep` inhibitor;
 `sleep` is in there because hypridle's 30-minute listener calls
 `systemctl suspend`, which a lid-only inhibitor does not block. While it is on,
-a manual `systemctl suspend` is refused too.
+a manual `systemctl suspend` is refused too. With the lid closed and no
+external monitor, `lid-closed-watchdog.service` ignores the inhibitor and
+hibernates after 2 minutes.
 
 ### Media Keys
 
@@ -432,8 +440,8 @@ still hyprlang.
 
 State is restored on resume from each timeout.
 
-**Lock before suspend** — `hypridle` runs `hyprlock` in `before_sleep_cmd`, so
-manual `systemctl suspend` locks too.
+**Lock before sleep** — `hypridle` runs `hyprlock` in `before_sleep_cmd`, so
+lid-close hibernate and manual `systemctl suspend` or `hibernate` lock too.
 
 **Manual lock** — `Super + grave`.
 

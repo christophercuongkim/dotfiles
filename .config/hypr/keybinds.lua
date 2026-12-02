@@ -106,7 +106,7 @@ end
 -- Toggles
 bind(mod .. " + SHIFT + T",   actions.toggle_trackpad, "Toggle trackpad")
 bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd(v.scripts .. "/toggle-idle.sh"),     "Toggle idle lock/sleep")
-bind(mod .. " + SHIFT + A", hl.dsp.exec_cmd(v.scripts .. "/toggle-lid.sh"),      "Toggle lid-close suspend")
+bind(mod .. " + SHIFT + A", hl.dsp.exec_cmd(v.scripts .. "/toggle-lid.sh"),      "Toggle keep-awake")
 
 -- Window resizing
 bind(mod .. " + CTRL + right", hl.dsp.window.resize({ x =  20, y =   0, relative = true }), "Grow width")
