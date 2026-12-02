@@ -12,12 +12,13 @@
 {
   flake.modules.nixos.logind = { pkgs, ... }:
     let
-      # logind acts on the lid only at the moment it closes. If that moment is
-      # skipped, nothing asks again: the lid was closed while a monitor was
-      # still plugged in and the cable pulled afterwards, or the keep-awake
-      # toggle (toggle-lid.sh) was left on. On 2026-11-16 the journal shows
-      # "Lid closed" with no sleep after it and the machine awake in a
-      # backpack for 35 minutes. This loop is the second ask.
+      # Backstop for a closed lid that logind did not act on. logind handles
+      # the common case itself: with the lid closed it hibernates as soon as
+      # the external display goes away (seen 2026-12-01). It does nothing
+      # while the keep-awake toggle (toggle-lid.sh) holds its inhibitor, and
+      # on 2026-11-16 the journal shows "Lid closed" with no sleep after it
+      # and the machine awake in a backpack for 35 minutes, cause unknown.
+      # This loop covers those.
       #
       # It overrides inhibitors on purpose. Keep-awake with the lid closed
       # still works when an external display is connected.
@@ -57,6 +58,25 @@
       # blanks but the machine stays powered and no image is written
       # ("PM: Image not found" on next boot). "shutdown" mode is reliable.
       systemd.sleep.settings.Sleep.HibernateMode = "shutdown";
+
+      # Wait before hibernating so a dock unplug finishes tearing down first.
+      # logind hibernates within 100 ms of the dock going away when the lid is
+      # already closed. 2026-12-01: entry 1.3 s after the unplug hung with the
+      # machine powered on; entry 4 s after an unplug worked. One sample each,
+      # so raise this if it hangs again.
+      systemd.services.systemd-hibernate.serviceConfig.ExecStartPre =
+        "${pkgs.coreutils}/bin/sleep 4";
+
+      # Without this, polkit refuses the watchdog's --check-inhibitors=no
+      # ("does not allow root to ignore inhibitors", 2026-12-01).
+      security.polkit.extraConfig = ''
+        polkit.addRule(function(action, subject) {
+          if (action.id == "org.freedesktop.login1.hibernate-ignore-inhibit" &&
+              subject.user == "root") {
+            return polkit.Result.YES;
+          }
+        });
+      '';
 
       systemd.services.lid-closed-watchdog = {
         description = "Hibernate when the lid stays closed and the machine stays awake";
