@@ -22,6 +22,11 @@
     };
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
+    # Unofficial Linux client for Rex. Pinned to a release tag: the bare
+    # reference follows master. No nixpkgs follows: the build needs the newer
+    # Rust and Zig in its own pin.
+    rex-rune.url = "github:shuv1337/rex-rune/v0.16.4";
   };
 
   outputs =
