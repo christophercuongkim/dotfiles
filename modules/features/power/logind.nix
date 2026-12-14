@@ -8,7 +8,10 @@
 # (the lid Hall sensor is a wake source and a magnet can flip it) and a
 # powered-off one cannot. Resume uses boot.resumeDevice / the swap partition
 # (see hosts/AppleII-hardware.nix).
-{ ... }:
+{ config, ... }:
+let
+  username = config.username;
+in
 {
   flake.modules.nixos.logind = { pkgs, ... }:
     let
@@ -45,8 +48,42 @@
           fi
         done
       '';
+
+      # Runs dpms.sh in the user's Hyprland session from a system unit.
+      # Exits quietly when no Hyprland is running.
+      externalsDpms = pkgs.writeShellScript "externals-dpms" ''
+        export XDG_RUNTIME_DIR=/run/user/$(id -u)
+        sig=$(ls -t "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -1)
+        [ -n "$sig" ] || exit 0
+        export HYPRLAND_INSTANCE_SIGNATURE=$sig
+        exec "$HOME/.config/hypr/scripts/dpms.sh" "$@"
+      '';
     in
     {
+      # Turn the external monitors off before any sleep and back on after.
+      # amdgpu fails to restore the dock's two video streams on resume and
+      # leaves a monitor black until the dock moves to another USB-C port
+      # (CHR-582, 2026-12-13 after suspend and 2026-12-14 after hibernate).
+      # With the streams already off there is nothing to restore.
+      #
+      # A system unit, not hypridle's before_sleep_cmd, because the idle
+      # toggle (toggle-idle.sh) stops hypridle and the hook with it.
+      # ExecStop runs after resume, when sleep.target stops.
+      systemd.services.externals-off-for-sleep = {
+        description = "Turn external monitors off before sleep and on after resume";
+        wantedBy = [ "sleep.target" ];
+        before = [ "sleep.target" ];
+        unitConfig.StopWhenUnneeded = true;
+        path = [ "/run/current-system/sw" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          User = username;
+          ExecStart = "-${externalsDpms} off external";
+          ExecStop = "-${externalsDpms} on external";
+        };
+      };
+
       services.logind.settings.Login = {
         HandleLidSwitch = "hibernate";
         HandleLidSwitchExternalPower = "hibernate";
