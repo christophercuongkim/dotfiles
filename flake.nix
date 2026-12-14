@@ -16,11 +16,6 @@
 
     waybar.url = "github:Alexays/Waybar/master";
 
-    anyrun = {
-      url = "github:anyrun-org/anyrun";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     # Unofficial Linux client for Rex. Pinned to a release tag: the bare

@@ -39,7 +39,6 @@ modules/
 | hyprland | Wayland compositor |
 | waybar | Status bar |
 | rofi | Application launcher |
-| anyrun | Application launcher |
 | hyprlock | Lock screen |
 | hypridle | Idle daemon |
 | hyprpaper | Wallpaper manager |

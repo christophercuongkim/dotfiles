@@ -5,15 +5,6 @@
 │   │       └── agent.toml
 │   ├── alacritty
 │   │   └── alacritty.toml
-│   ├── anyrun
-│   │   ├── applications.ron
-│   │   ├── config.ron.old
-│   │   ├── dictionary.ron
-│   │   ├── shell.ron
-│   │   ├── style.css
-│   │   ├── symbols.ron
-│   │   ├── translate.ron
-│   │   └── websearch.ron
 │   ├── ghostty
 │   │   └── config
 │   ├── hypr
