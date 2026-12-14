@@ -31,7 +31,6 @@ in
         nixos.portals
         nixos.wayland
         nixos.hyprshot
-        nixos.anyrun
         nixos.mako
 
         # Networking

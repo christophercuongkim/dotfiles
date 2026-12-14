@@ -40,7 +40,6 @@
       ".stow-global-ignore".source = "${dotfilesPath}/.stow-global-ignore";
 
       # Desktop environment
-      ".config/anyrun".source = "${dotfilesPath}/.config/anyrun";
       ".config/waybar".source = "${dotfilesPath}/.config/waybar";
       ".config/rofi".source = "${dotfilesPath}/.config/rofi";
       # mako re-reads its config only when told to. home-manager's own mako

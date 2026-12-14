@@ -17,7 +17,7 @@ modules/
 ├── outputs/
 │   ├── nixos.nix            # configurations.nixos → flake.nixosConfigurations
 │   ├── home-manager.nix     # Home-manager integration with topLevel@ pattern
-│   ├── packages.nix         # Waybar overlay, anyrun packages
+│   ├── packages.nix         # Waybar package
 │   └── devshells.nix        # perSystem.devShells
 │
 ├── hosts/
