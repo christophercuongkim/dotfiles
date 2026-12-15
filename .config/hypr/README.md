@@ -236,14 +236,14 @@ and trims each token, so `"SUPER SHIFT + 1"` is read as a single keysym named
 |---|---|
 | `Super + Shift + T` | Toggle trackpad |
 | `Super + Shift + I` | Toggle idle lock/sleep |
-| `Super + Shift + A` | Toggle keep-awake (blocks lid-close hibernate *and* idle suspend) |
+| `Super + Shift + A` | Toggle keep-awake (blocks lid-close hibernate *and* idle hibernate) |
 
 `Super + Shift + I` stops and starts the `hypridle` **unit**, not the process —
 it has `Restart=always`, so `pkill hypridle` came straight back after ten
 seconds. `Super + Shift + A` holds a `handle-lid-switch:sleep` inhibitor;
 `sleep` is in there because hypridle's 30-minute listener calls
-`systemctl suspend`, which a lid-only inhibitor does not block. While it is on,
-a manual `systemctl suspend` is refused too. With the lid closed and no
+`systemctl hibernate`, which a lid-only inhibitor does not block. While it is on,
+a manual `systemctl suspend` or `hibernate` is refused too. With the lid closed and no
 external monitor, `lid-closed-watchdog.service` ignores the inhibitor and
 hibernates after 2 minutes.
 
@@ -436,7 +436,7 @@ still hyprlang.
 | 2.5 min | Keyboard backlight off |
 | 5 min | Lock screen (skipped if `hyprlock` already running) |
 | 5.5 min | Screen off: `scripts/dpms.sh off` |
-| 30 min | Suspend: `systemctl suspend` |
+| 30 min | Hibernate: `systemctl hibernate` |
 
 State is restored on resume from each timeout.
 

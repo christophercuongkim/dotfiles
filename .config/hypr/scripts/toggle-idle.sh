@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Toggle hypridle (idle dim / lock / suspend) on and off, with a notification.
+# Toggle hypridle (idle dim / lock / hibernate) on and off, with a notification.
 #
 # hypridle is a systemd user unit (modules/features/desktop/session-services.nix)
 # with Restart=always, RestartSec=10. `pkill hypridle` therefore turned idle off

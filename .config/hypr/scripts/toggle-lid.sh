@@ -6,7 +6,7 @@
 # It covers two things, because covering only the first made the toggle lie.
 # handle-lid-switch blocks logind acting on the lid (logind.nix sets
 # HandleLidSwitch=hibernate). sleep blocks suspend and hibernate outright --
-# needed because hypridle.conf's 30-minute listener calls `systemctl suspend`,
+# needed because hypridle.conf's 30-minute listener calls `systemctl hibernate`,
 # an explicit request that a handle-lid-switch inhibitor does not touch. So the
 # lid would stay open-for-purposes and the machine would sleep anyway half an
 # hour later.
@@ -30,5 +30,5 @@ else
     systemd-inhibit --what=handle-lid-switch:sleep --who="lid-toggle" \
         --why="manual keep-awake" --mode=block sleep infinity &
     echo $! > "$PIDFILE"
-    notify-send "Keep-awake ON" "No idle suspend. Lid closed without a monitor still hibernates after 2 min" 2>/dev/null || true
+    notify-send "Keep-awake ON" "No idle hibernate. Lid closed without a monitor still hibernates after 2 min" 2>/dev/null || true
 fi

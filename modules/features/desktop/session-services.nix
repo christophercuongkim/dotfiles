@@ -37,7 +37,7 @@
 { ... }:
 {
   flake.modules.homeManager.session-services = { dotfilesPath, ... }: {
-    # Idle: dim, lock, screen off, suspend. Config: .config/hypr/hypridle.conf
+    # Idle: dim, lock, screen off, hibernate. Config: .config/hypr/hypridle.conf
     services.hypridle.enable = true;
 
     # Wallpaper. Config: .config/hypr/hyprpaper.conf
