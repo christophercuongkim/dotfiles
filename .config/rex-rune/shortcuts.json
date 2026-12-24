@@ -13,7 +13,7 @@
     {"keys": "alt+down", "action": "pane.focus", "args": {"direction": "down"}},
     {"keys": "alt+up", "action": "pane.focus", "args": {"direction": "up"}},
     {"keys": "alt+right", "action": "pane.focus", "args": {"direction": "right"}},
-    {"keys": "ctrl+space>o", "action": "pane.focus_next"},
+    {"keys": "ctrl+space>o", "action": "session.switch"},
 
     {"keys": "ctrl+space>z", "action": "pane.zoom"},
     {"keys": "ctrl+space>x", "action": "pane.close"},
