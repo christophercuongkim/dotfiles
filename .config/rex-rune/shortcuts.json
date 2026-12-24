@@ -40,6 +40,7 @@
     {"keys": "ctrl+space>9", "action": "client.tab.goto", "args": {"index": 9}},
 
     {"keys": "ctrl+space>s", "action": "session.switch"},
+    {"keys": "ctrl+space>w", "action": "client.palette.toggle"},
     {"keys": "ctrl+space>shift+4", "action": "session.rename"}
   ]
 }
