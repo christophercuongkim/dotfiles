@@ -18,9 +18,10 @@
 # so no extra VNC TLS/password layer is configured.
 { ... }:
 {
-  # System side: make the wayvnc binary available.
+  # System side: the wayvnc server, and wlvncc to view another machine's
+  # session: `wlvncc <tailscale-ip> 5900`.
   flake.modules.nixos.wayvnc = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.wayvnc ];
+    environment.systemPackages = [ pkgs.wayvnc pkgs.wlvncc ];
   };
 
   # User side: two on-demand systemd user services. No [Install]/WantedBy, so
