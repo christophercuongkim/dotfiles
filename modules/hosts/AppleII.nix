@@ -95,6 +95,7 @@ in
         nixos.file-manager
         nixos.browsers
         nixos.terminals
+        nixos.rex
         nixos.media
         nixos.music
         nixos.productivity

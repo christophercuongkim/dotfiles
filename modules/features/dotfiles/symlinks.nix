@@ -16,6 +16,12 @@
       # Terminals
       ".config/alacritty".source = "${dotfilesPath}/.config/alacritty";
       ".config/ghostty/config".source = "${dotfilesPath}/.config/ghostty/config";
+      # rex-rune keeps workspace.json in this folder and rewrites it, so only
+      # the shortcuts file is linked. force: a hand-made copy may be there.
+      ".config/rex-rune/shortcuts.json" = {
+        source = "${dotfilesPath}/.config/rex-rune/shortcuts.json";
+        force = true;
+      };
 
       # Editor
       ".config/nvim".source = "${dotfilesPath}/.config/nvim";

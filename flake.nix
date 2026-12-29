@@ -22,6 +22,13 @@
     # reference follows master. No nixpkgs follows: the build needs the newer
     # Rust and Zig in its own pin.
     rex-rune.url = "github:shuv1337/rex-rune/v0.16.4";
+
+    # Rex itself, for a server on this machine. Not in nixpkgs: the vendor's
+    # flake pins a prebuilt binary by sha256. Update with `nix flake update rex`.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
